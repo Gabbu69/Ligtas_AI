@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use LIGTAS-AI or its benchmark, please cite this repository."
+title: "LIGTAS-AI: Selective Hybrid Retrieval for Citation-Grounded English-Filipino-Taglish Disaster Preparedness"
+type: software
+version: 0.1.0
+date-released: 2026-07-15
+license: MIT
+repository-code: "https://github.com/Gabbu69/ligatas-ai"
+keywords:
+  - disaster preparedness
+  - multilingual information retrieval
+  - Filipino
+  - Taglish
+  - trustworthy AI
+  - low-resource computing
+authors:
+  - name: "Thesis Author"
+    affiliation: "To be supplied by the student"
+

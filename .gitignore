@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local models, downloaded government documents, and generated indexes
+data/raw/
+data/models/
+data/index/
+data/processed/
+*.onnx
+*.bin
+*.gguf
+
+# Generated experiment and QA output
+research/results/*.json
+research/results/*.csv
+research/results/*.png
+qa/
+build/
+dist/
+
+# Local runtime state
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.env
+
+# Office temporary files and internal render previews
+~$*.docx
+~$*.pptx
+artifacts/qa/
+artifacts/build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
