@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ligtas-ai"
+version = "0.1.0"
+description = "Offline citation-grounded multilingual disaster-preparedness retrieval"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "jinja2>=3.1,<4.0",
+  "pydantic>=2.10,<3.0",
+  "uvicorn>=0.34,<1.0",
+]
+
+[project.optional-dependencies]
+test = ["httpx>=0.28,<1.0", "pytest>=8.3,<9.0"]
+onnx = ["numpy>=2.1,<3.0", "onnxruntime>=1.20,<2.0", "tokenizers>=0.21,<1.0"]
+ingest = ["pypdf>=5.1,<7.0"]
+
+[project.scripts]
+ligtas-ai = "ligtas_ai.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["src"]
+testpaths = ["tests"]

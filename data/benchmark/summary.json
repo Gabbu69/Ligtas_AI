@@ -1,0 +1,20 @@
+{
+  "answerable_canonical": 100,
+  "benchmark_records": 360,
+  "canonical_questions": 120,
+  "canonical_split_counts": {
+    "dev": 24,
+    "test": 24,
+    "train": 72
+  },
+  "generated_at": "2026-07-15",
+  "languages": [
+    "en",
+    "fil",
+    "taglish"
+  ],
+  "reviewer_status": "pending",
+  "sample_corpus_chunks": 25,
+  "schema_version": "1.0.0",
+  "unanswerable_canonical": 20
+}

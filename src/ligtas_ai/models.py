@@ -1,0 +1,129 @@
+"""Internal and API data models."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+
+Language = Literal["auto", "en", "fil", "taglish"]
+ResultStatus = Literal["answered", "abstained", "safety_redirect"]
+
+
+@dataclass(slots=True)
+class SourceDocument:
+    id: str
+    agency: str
+    title: str
+    url: str
+    published_date: str = ""
+    accessed_date: str = ""
+    license: str = "Official public information; verify source terms"
+    checksum: str = ""
+    checksum_status: str = "unverified"
+    hazard_tags: tuple[str, ...] = field(default_factory=tuple)
+
+
+@dataclass(slots=True)
+class CorpusChunk:
+    id: str
+    document_id: str
+    page: str
+    section: str
+    text: str
+    hazard_tags: tuple[str, ...] = field(default_factory=tuple)
+    text_type: str = "source_extract"
+
+
+@dataclass(slots=True)
+class RetrievalHit:
+    chunk: CorpusChunk
+    source: SourceDocument
+    score: float
+    lexical_score: float = 0.0
+    dense_score: float = 0.0
+    lexical_rank: int | None = None
+    dense_rank: int | None = None
+
+
+class QueryRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    question: str = Field(min_length=2, max_length=500)
+    language: Language = "auto"
+
+    @field_validator("question")
+    @classmethod
+    def clean_question(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if not value:
+            raise ValueError("question cannot be blank")
+        return value
+
+
+class CitationResponse(BaseModel):
+    evidence_id: str
+    source_id: str
+    agency: str
+    title: str
+    page: str
+    section: str
+    url: str
+    excerpt: str
+    published_date: str = ""
+    accessed_date: str = ""
+    checksum: str = ""
+    checksum_status: str = "unverified"
+    hazard_tags: list[str] = Field(default_factory=list)
+    evidence_type: str = "source_extract"
+
+
+class QueryResponse(BaseModel):
+    status: ResultStatus
+    answer: str
+    detected_language: Literal["en", "fil", "taglish"]
+    citations: list[CitationResponse]
+    evidence_support: float = Field(ge=0.0, le=1.0)
+    retrieval_mode: Literal["bm25", "dense", "hybrid", "safety"]
+    latency_ms: float = Field(ge=0.0)
+
+
+class SourceResponse(BaseModel):
+    id: str
+    agency: str
+    title: str
+    url: str
+    published_date: str = ""
+    accessed_date: str = ""
+    license: str = ""
+    checksum: str = ""
+    checksum_status: str = "unverified"
+    hazard_tags: list[str] = Field(default_factory=list)
+
+
+class SourcesResponse(BaseModel):
+    corpus_version: str
+    count: int
+    sources: list[SourceResponse]
+
+
+class HealthResponse(BaseModel):
+    status: Literal["ready", "degraded"]
+    offline_ready: bool
+    corpus_version: str
+    source_count: int
+    chunk_count: int
+    retrieval_mode: str
+    dense_backend: str
+    dense_model_sha256: str
+    gate_version: str
+    gate_compatible: bool
+    gate_status: str
+    answer_threshold: float
+    evidence_status: Literal["source_extracts", "research_fixture"]
+    corpus_origin: str
+    corpus_date: str
+    strict_research: bool
+    index_path: str

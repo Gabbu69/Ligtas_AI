@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline, citation-grounded disaster preparedness guidance for Filipino communities.">
+  <title>LIGTAS-AI | Offline preparedness guidance</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  <script src="{{ url_for('static', path='/app.js') }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="top-alert" role="note">
+    <span aria-hidden="true">&#9679;</span>
+    Static preparedness guidance only. For urgent danger, call 911 and follow current local advisories.
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="LIGTAS-AI home">
+      <span class="brand-mark" aria-hidden="true"><span>L</span></span>
+      <span><strong>LIGTAS-AI</strong><small>Localized Information Grounding and Trustworthy Abstention System</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="#ask">Ask LIGTAS</a>
+      <a href="#hazards">Hazards</a>
+      <a href="#sources">Sources</a>
+      <a href="#research">Research</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Preparedness you can verify</p>
+        <h1>Clear disaster guidance,<br><em>even when the internet is not.</em></h1>
+        <p class="hero-lead">Ask in English, Filipino, or Taglish. LIGTAS-AI searches a local, agency-attributed research corpus, shows the retrieved evidence type, and refuses when support is not strong enough. The readiness card discloses when the demonstration paraphrase fixture is active.</p>
+        <div class="trust-row" aria-label="System trust features">
+          <span><b aria-hidden="true">01</b> Works offline</span>
+          <span><b aria-hidden="true">02</b> Traceable citations</span>
+          <span><b aria-hidden="true">03</b> Honest refusal</span>
+        </div>
+      </div>
+      <aside class="readiness-card" aria-label="Offline readiness">
+        <div class="radar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        <p class="status-line"><span></span> System {{ health.status }}</p>
+        <h2>Offline-ready</h2>
+        <dl>
+          <div><dt>Corpus</dt><dd>{{ health.corpus_version }}</dd></div>
+          <div><dt>Sources</dt><dd>{{ health.source_count }}</dd></div>
+          <div><dt>Evidence passages</dt><dd>{{ health.chunk_count }}</dd></div>
+          <div><dt>Dense engine</dt><dd>{{ health.dense_backend }}</dd></div>
+          <div><dt>Model hash</dt><dd>{{ health.dense_model_sha256[:12] }}...</dd></div>
+          <div><dt>Gate</dt><dd>{{ health.gate_version }}</dd></div>
+          <div><dt>Evidence status</dt><dd>{{ health.evidence_status }}</dd></div>
+        </dl>
+        {% if health.evidence_status == 'research_fixture' %}
+        <p class="demo-warning">Researcher-authored paraphrase fixture active. It is for testing and demonstration—not exact agency wording or final evaluation evidence.</p>
+        {% endif %}
+      </aside>
+    </section>
+
+    <section class="ask-section" id="ask" aria-labelledby="ask-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Evidence-first assistant</p><h2 id="ask-title">What would you like to prepare for?</h2></div>
+        <p>No question text is stored or sent to a cloud service.</p>
+      </div>
+      <div class="assistant-shell">
+        <div class="chat-panel">
+          <div class="chat-intro" id="chat-intro">
+            <span class="assistant-avatar" aria-hidden="true">L</span>
+            <div>
+              <strong>Handa akong tumulong.</strong>
+              <p>Ask about general steps before, during, or after a hazard. Every supported answer opens with evidence you can inspect.</p>
+            </div>
+          </div>
+          <div id="answer-region" class="answer-region" aria-live="polite" aria-atomic="true" hidden>
+            <div class="answer-meta"><span id="answer-status" class="answer-status"></span><span id="answer-metrics"></span></div>
+            <p id="answer-text"></p>
+            <div id="citation-buttons" class="citation-buttons"></div>
+          </div>
+          <form id="query-form" autocomplete="off">
+            <label for="question">Your preparedness question</label>
+            <textarea id="question" name="question" rows="3" maxlength="500" required placeholder="What should I do during an earthquake?"></textarea>
+            <div class="form-footer">
+              <div class="language-picker">
+                <label for="language">Answer style</label>
+                <select id="language" name="language">
+                  <option value="auto">Auto-detect</option>
+                  <option value="en">English</option>
+                  <option value="fil">Filipino</option>
+                  <option value="taglish">Taglish</option>
+                </select>
+              </div>
+              <span id="character-count" aria-live="polite">0 / 500</span>
+              <button class="primary-button" type="submit"><span>Find grounded guidance</span><b aria-hidden="true">&rarr;</b></button>
+            </div>
+          </form>
+        </div>
+        <aside class="boundary-panel">
+          <p class="eyebrow">Know the boundary</p>
+          <h3>This tool prepares.<br>It does not predict.</h3>
+          <ul>
+            <li><span class="check" aria-hidden="true">+</span><div><strong>Use it for</strong><p>Static preparedness steps, warning signs, emergency kits, and general hazard knowledge.</p></div></li>
+            <li><span class="cross" aria-hidden="true">&times;</span><div><strong>Do not use it for</strong><p>Live forecasts, evacuation routing, diagnosis, rescue dispatch, or hazard prediction.</p></div></li>
+          </ul>
+          <a href="https://ehotlines.e.gov.ph/" target="_blank" rel="noreferrer">Philippine emergency hotlines <span aria-hidden="true">&nearr;</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="hazards-section" id="hazards" aria-labelledby="hazards-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Preparedness library</p><h2 id="hazards-title">Explore by hazard</h2></div>
+        <p>Choose a card to start with a grounded sample question.</p>
+      </div>
+      <div class="hazard-grid">
+        <button class="hazard-card flood" data-question="What should a family prepare before a flood?"><span aria-hidden="true">&#8779;</span><strong>Flood</strong><small>Baha</small></button>
+        <button class="hazard-card typhoon" data-question="What should a family prepare before a typhoon?"><span aria-hidden="true">&#8635;</span><strong>Typhoon</strong><small>Bagyo</small></button>
+        <button class="hazard-card earthquake" data-question="What should I do during an earthquake?"><span aria-hidden="true">&#8961;</span><strong>Earthquake</strong><small>Lindol</small></button>
+        <button class="hazard-card tsunami" data-question="What natural warning signs can indicate a tsunami?"><span aria-hidden="true">&#8776;</span><strong>Tsunami</strong><small>Daluyong</small></button>
+        <button class="hazard-card volcano" data-question="What should I do during ashfall?"><span aria-hidden="true">&#9651;</span><strong>Volcano</strong><small>Bulkan</small></button>
+        <button class="hazard-card landslide" data-question="What warning signs may indicate a landslide?"><span aria-hidden="true">&#9698;</span><strong>Landslide</strong><small>Pagguho</small></button>
+        <button class="hazard-card general" data-question="What should be included in a family emergency kit?"><span aria-hidden="true">+</span><strong>General</strong><small>Pangkalahatan</small></button>
+      </div>
+    </section>
+
+    <section class="sources-section" id="sources" aria-labelledby="sources-title">
+      <div class="source-copy">
+        <p class="eyebrow">Traceable by design</p>
+        <h2 id="sources-title">Inspectable evidence,<br>not invented confidence.</h2>
+        <p>The final-corpus schema keeps agency, document, page or section, source link, access date, checksum, and evidence type. The bundled demo passages are explicitly labeled researcher-authored paraphrases until the reviewer-approved source-extract corpus is frozen.</p>
+        <button id="view-sources" class="secondary-button" type="button">View source register <span aria-hidden="true">&rarr;</span></button>
+      </div>
+      <div class="source-stack" aria-label="Example source agencies">
+        <article><span>P</span><div><small>Weather and floods</small><strong>DOST-PAGASA</strong></div><b>Official</b></article>
+        <article><span>V</span><div><small>Earthquakes, tsunami, volcanoes</small><strong>DOST-PHIVOLCS</strong></div><b>Official</b></article>
+        <article><span>N</span><div><small>National preparedness policy</small><strong>NDRRMC</strong></div><b>Official</b></article>
+        <article><span>M</span><div><small>Geohazards and landslides</small><strong>DENR-MGB</strong></div><b>Official</b></article>
+      </div>
+    </section>
+
+    <section class="research-section" id="research" aria-labelledby="research-title">
+      <div class="section-heading light">
+        <div><p class="eyebrow">Computer science research</p><h2 id="research-title">A thesis you can test,<br>not just demonstrate.</h2></div>
+        <p>Results shown in the defense package must come from the locked multilingual benchmark. The interface never fabricates performance numbers.</p>
+      </div>
+      <div class="method-flow" aria-label="Research retrieval pipeline">
+        <article><b>01</b><strong>Question</strong><small>EN / FIL / Taglish</small></article><i aria-hidden="true">&rarr;</i>
+        <article><b>02</b><strong>Dual retrieval</strong><small>BM25 + dense</small></article><i aria-hidden="true">&rarr;</i>
+        <article><b>03</b><strong>RRF fusion</strong><small>Rank agreement</small></article><i aria-hidden="true">&rarr;</i>
+        <article><b>04</b><strong>Answerability</strong><small>Answer or abstain</small></article><i aria-hidden="true">&rarr;</i>
+        <article><b>05</b><strong>Evidence</strong><small>Exact citations</small></article>
+      </div>
+      <div class="research-note"><strong>Four experimental configurations</strong><span>BM25</span><span>Dense</span><span>Hybrid</span><span>Hybrid + gate</span><small>Metrics populate only after evaluation.</small></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top"><span class="brand-mark"><span>L</span></span><span><strong>LIGTAS-AI</strong><small>Thesis research prototype</small></span></a>
+    <p>Static guidance. No accounts. No question logging. No cloud dependency.</p>
+    <p>Corpus <b id="footer-corpus">{{ health.corpus_version }}</b> &middot; {{ health.source_count }} sources</p>
+  </footer>
+
+  <dialog id="citation-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><div><p class="eyebrow">Evidence drawer</p><h2 id="dialog-title">Citation details</h2></div><button id="close-dialog" type="button" aria-label="Close citation details">&times;</button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <dialog id="sources-dialog" aria-labelledby="sources-dialog-title">
+    <div class="dialog-header"><div><p class="eyebrow">Corpus register</p><h2 id="sources-dialog-title">Official sources</h2></div><button id="close-sources-dialog" type="button" aria-label="Close source register">&times;</button></div>
+    <p id="source-summary"></p>
+    <div id="source-list" class="source-list"></div>
+  </dialog>
+</body>
+</html>

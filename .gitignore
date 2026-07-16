@@ -17,10 +17,9 @@ data/processed/
 *.bin
 *.gguf
 
-# Generated experiment and QA output
-research/results/*.json
-research/results/*.csv
-research/results/*.png
+# Ephemeral experiment and QA output (final result artifacts are versioned)
+research/results/tmp/
+research/results/*.part
 qa/
 build/
 dist/
@@ -44,3 +43,4 @@ Thumbs.db
 .idea/
 .vscode/
 
+*.egg-info/

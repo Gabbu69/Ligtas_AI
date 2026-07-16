@@ -1,0 +1,84 @@
+{
+  "entries": [
+    {
+      "bytes": 0,
+      "elapsed_ms": 4184.109,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "id": "ndrrmc-ndrrmp-2020-2030",
+      "sha256": null,
+      "status": "failed",
+      "url": "https://ndrrmc.gov.ph/attachments/article/4147/NDRRMP-Pre-Publication-Copy-v2.pdf",
+      "verified": false
+    },
+    {
+      "bytes": 0,
+      "elapsed_ms": 404.761,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "id": "ndrrmc-ndrrmp-2011-2028",
+      "sha256": null,
+      "status": "failed",
+      "url": "https://ndrrmc.gov.ph/attachments/article/41/NDRRM_Plan_2011-2028.pdf",
+      "verified": false
+    },
+    {
+      "bytes": 0,
+      "elapsed_ms": 428.977,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "id": "ndrrmc-ra-10121",
+      "sha256": null,
+      "status": "failed",
+      "url": "https://ndrrmc.gov.ph/attachments/article/45/Republic_Act_10121.pdf",
+      "verified": false
+    },
+    {
+      "bytes": 0,
+      "elapsed_ms": 318.353,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "id": "ndrrmc-ndrp-2024",
+      "sha256": null,
+      "status": "failed",
+      "url": "https://ndrrmc.gov.ph/attachments/article/4125/National_Disaster_Response_Plan_NDRP_2024.pdf",
+      "verified": false
+    },
+    {
+      "bytes": 0,
+      "elapsed_ms": 9579.083,
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "id": "ndrrmc-operations-center-sopg-2024",
+      "sha256": null,
+      "status": "failed",
+      "url": "https://ndrrmc.gov.ph/attachments/article/4125/NDRRMOC_SOPG_2024_EDITION.pdf",
+      "verified": false
+    },
+    {
+      "bytes": 6584683,
+      "elapsed_ms": 1747.126,
+      "error": null,
+      "final_url": "https://www.geoportal.gov.ph/resources/HowtouseGPMapviewer.pdf",
+      "id": "geoportal-map-viewer-manual",
+      "local_path": "data/raw/geoportal-map-viewer-manual.pdf",
+      "sha256": "1a4143cfddb1eaf081526d781290fba360bf8350aadf0b61fb29a14a0bd8da68",
+      "status": "verified",
+      "url": "https://www.geoportal.gov.ph/resources/HowtouseGPMapviewer.pdf",
+      "verified": true
+    }
+  ],
+  "generated_at_utc": "2026-07-15T13:03:50Z",
+  "integrity_note": "Only entries with verified=true completed all checks. Failures and planned entries have no verified checksum.",
+  "limits": {
+    "allowed_resource_types": [
+      "pdf"
+    ],
+    "per_file_bytes": 20971520,
+    "timeout_seconds": 30.0,
+    "total_bytes": 125829120
+  },
+  "mode": "execute",
+  "schema_version": "1.0.0",
+  "summary": {
+    "downloaded_bytes": 6584683,
+    "failed": 5,
+    "selected": 6,
+    "verified": 1
+  }
+}

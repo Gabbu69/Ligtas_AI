@@ -1,0 +1,12 @@
+{
+  "canonical_intents": 24,
+  "locked_at": "2026-07-15",
+  "path": "data/benchmark/test.jsonl",
+  "records": 72,
+  "resampling_unit": "canonical_intent",
+  "reviewer_status": "pending",
+  "schema_version": "1.0.0",
+  "sha256": "d7d9f6132c59050cfcfea788e70601c354ba00f021a7d1cfa3052927c4f4de0c",
+  "status": "fixture_locked_reviewers_pending",
+  "warning": "Regenerate and re-lock only before tuning if reviewer adjudication changes the fixture; the final thesis lock requires completed bilingual review."
+}

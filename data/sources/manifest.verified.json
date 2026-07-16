@@ -1,0 +1,822 @@
+{
+  "checksum_policy": "sha256 is recorded only after a resource is deliberately acquired for the research corpus. null with pending_acquisition is an explicit placeholder, not a verified hash.",
+  "corpus_version": "sample-2026-07-15",
+  "curation_scope": "Static disaster-preparedness and risk-communication resources from Philippine government agencies. Operational bulletins, forecasts, and incident reports are metadata-only and must not be used as live advice.",
+  "last_verified": "2026-07-15",
+  "rights_policy": "A source appearing here does not imply permission to redistribute its full text. Keep attribution, preserve official URLs, and verify agency-specific reuse terms before acquiring or publishing a document.",
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "No publication date displayed on the page.",
+      "hazards": [
+        "flood"
+      ],
+      "id": "pagasa-floods",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "PAGASA's publications page describes its information materials as for public consumption; verify reproduction terms for each asset.",
+      "rights_status": "official_public_information_attribution_required",
+      "sha256": null,
+      "title": "Floods",
+      "url": "https://www.pagasa.dost.gov.ph/learning-tools/floods"
+    },
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Page states that the current TCWS system has been in use since this date; this is not asserted as the page publication date.",
+      "hazards": [
+        "typhoon",
+        "strong_wind"
+      ],
+      "id": "pagasa-tcws",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": "2022-03-23",
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PAGASA attribution and link; verify terms before redistributing page media.",
+      "rights_status": "official_public_information_attribution_required",
+      "sha256": null,
+      "title": "Tropical Cyclone Wind Signal",
+      "url": "https://www.pagasa.dost.gov.ph/learning-tools/tropical-cyclone-wind-signal"
+    },
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "No publication date displayed on the learning-tool index.",
+      "hazards": [
+        "typhoon",
+        "flood",
+        "strong_wind"
+      ],
+      "id": "pagasa-tropical-cyclone",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PAGASA attribution and link.",
+      "rights_status": "official_public_information_attribution_required",
+      "sha256": null,
+      "title": "Tropical Cyclone",
+      "url": "https://www.pagasa.dost.gov.ph/learning-tools/tropical-cyclone"
+    },
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "No publication date displayed.",
+      "hazards": [
+        "typhoon"
+      ],
+      "id": "pagasa-par",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PAGASA attribution and link.",
+      "rights_status": "official_public_information_attribution_required",
+      "sha256": null,
+      "title": "Philippine Area of Responsibility",
+      "url": "https://www.pagasa.dost.gov.ph/learning-tools/philippine-area-of-responsibility"
+    },
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "No stable publication date recorded.",
+      "hazards": [
+        "flood",
+        "thunderstorm",
+        "heavy_rain"
+      ],
+      "id": "pagasa-rainfall-warning",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PAGASA attribution and link.",
+      "rights_status": "official_public_information_attribution_required",
+      "sha256": null,
+      "title": "Rainfall and Thunderstorm Warning System",
+      "url": "https://www.pagasa.dost.gov.ph/information/rainfall-and-thunderstorm-warning-system"
+    },
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "No stable publication date recorded.",
+      "hazards": [
+        "storm_surge",
+        "typhoon",
+        "coastal_flood"
+      ],
+      "id": "pagasa-storm-surge",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PAGASA attribution and link.",
+      "rights_status": "official_public_information_attribution_required",
+      "sha256": null,
+      "title": "Storm Surge Information",
+      "url": "https://www.pagasa.dost.gov.ph/information/storm-surge-information"
+    },
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "No stable publication date recorded.",
+      "hazards": [
+        "flood",
+        "heavy_rain"
+      ],
+      "id": "pagasa-flood-forecasting",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PAGASA attribution and link.",
+      "rights_status": "official_public_information_attribution_required",
+      "sha256": null,
+      "title": "Flood Forecasting and Warning System for River Basins",
+      "url": "https://www.pagasa.dost.gov.ph/information/flood-forecasting-and-warning-system-for-river-basins"
+    },
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Living catalog; individual assets have separate dates where available.",
+      "hazards": [
+        "typhoon",
+        "flood",
+        "heavy_rain",
+        "climate"
+      ],
+      "id": "pagasa-publications",
+      "included_in_sample": false,
+      "languages": [
+        "en",
+        "fil"
+      ],
+      "published_date": null,
+      "resource_type": "catalog_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Page states materials are for public consumption and provides a contact for high-resolution printing or reproduction requests.",
+      "rights_status": "public_consumption_reproduction_request_for_high_resolution",
+      "sha256": null,
+      "title": "Information, Education and Communication Materials",
+      "url": "https://www.pagasa.dost.gov.ph/learnings/publication"
+    },
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "No stable publication date recorded.",
+      "hazards": [
+        "climate",
+        "heavy_rain"
+      ],
+      "id": "pagasa-climate-philippines",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PAGASA attribution and link.",
+      "rights_status": "official_public_information_attribution_required",
+      "sha256": null,
+      "title": "Climate of the Philippines",
+      "url": "https://www.pagasa.dost.gov.ph/information/climate-philippines"
+    },
+    {
+      "agency": "DOST-PAGASA",
+      "checksum_status": "pending_acquisition",
+      "date_note": "No stable publication date recorded.",
+      "hazards": [
+        "climate",
+        "adaptation"
+      ],
+      "id": "pagasa-climate-change",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PAGASA attribution and link.",
+      "rights_status": "official_public_information_attribution_required",
+      "sha256": null,
+      "title": "Climate Change in the Philippines",
+      "url": "https://www.pagasa.dost.gov.ph/information/climate-change-in-the-philippines"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Living preparedness-material catalog.",
+      "hazards": [
+        "earthquake"
+      ],
+      "id": "phivolcs-earthquake-preparedness",
+      "included_in_sample": true,
+      "languages": [
+        "en",
+        "fil"
+      ],
+      "published_date": null,
+      "resource_type": "catalog_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Official public information; verify individual IEC-material reuse terms before redistribution.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Earthquake Preparedness",
+      "url": "https://www.phivolcs.dost.gov.ph/earthquake-preparedness/"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Living preparedness-material catalog.",
+      "hazards": [
+        "tsunami",
+        "earthquake"
+      ],
+      "id": "phivolcs-tsunami-preparedness",
+      "included_in_sample": true,
+      "languages": [
+        "en",
+        "fil"
+      ],
+      "published_date": null,
+      "resource_type": "catalog_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Official public information; verify individual IEC-material reuse terms before redistribution.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Tsunami Preparedness",
+      "url": "https://www.phivolcs.dost.gov.ph/tsunami-preparedness/"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Living preparedness-material catalog.",
+      "hazards": [
+        "volcano",
+        "ashfall",
+        "lahar"
+      ],
+      "id": "phivolcs-volcano-preparedness",
+      "included_in_sample": true,
+      "languages": [
+        "en",
+        "fil"
+      ],
+      "published_date": null,
+      "resource_type": "catalog_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Official public information; verify individual IEC-material reuse terms before redistribution.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Volcano Preparedness",
+      "url": "https://www.phivolcs.dost.gov.ph/volcano-preparedness/"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "pending_acquisition",
+      "date_note": "No stable publication date recorded.",
+      "hazards": [
+        "tsunami",
+        "earthquake"
+      ],
+      "id": "phivolcs-intro-tsunami",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PHIVOLCS attribution and link; verify reuse terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Introduction to Tsunami",
+      "url": "https://www.phivolcs.dost.gov.ph/introduction-to-tsunami/"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Publication date was not captured during source verification.",
+      "hazards": [
+        "tsunami",
+        "earthquake"
+      ],
+      "id": "phivolcs-tsunami-press-release",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain PHIVOLCS attribution and link; verify reuse terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Are You Ready? Know What to Do in Case of a Tsunami",
+      "url": "https://www.phivolcs.dost.gov.ph/press-release-are-you-ready-know-what-to-do-in-case-of-a-tsunami/"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "not_applicable_dynamic_portal",
+      "date_note": "Living portal; individual layers carry their own metadata.",
+      "hazards": [
+        "earthquake",
+        "tsunami",
+        "volcano",
+        "landslide"
+      ],
+      "id": "phivolcs-geohazards-portal",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "interactive_portal",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Portal and map services have specific use and depiction conditions; do not redistribute layers without reviewing them.",
+      "rights_status": "restricted_derived_use_check_terms",
+      "sha256": null,
+      "title": "DOST-PHIVOLCS GeoHazards Portal",
+      "url": "https://gisweb.phivolcs.dost.gov.ph/gisweb/earthquake-volcano-related-hazard-gis-information"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "not_applicable_directory",
+      "date_note": "Living directory; file modification dates vary by layer.",
+      "hazards": [
+        "earthquake",
+        "tsunami",
+        "landslide",
+        "liquefaction"
+      ],
+      "id": "phivolcs-hazard-map-directory",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "map_directory",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Use maps for reference only after reviewing PHIVOLCS terms and metadata.",
+      "rights_status": "restricted_derived_use_check_terms",
+      "sha256": null,
+      "title": "National Earthquake Hazard Map Directory",
+      "url": "https://gisweb.phivolcs.dost.gov.ph/gisweb/storage/hazard-maps/national/earthquake/"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Publication date was not captured during source verification.",
+      "hazards": [
+        "earthquake",
+        "tsunami",
+        "volcano",
+        "risk_communication"
+      ],
+      "id": "phivolcs-danas",
+      "included_in_sample": false,
+      "languages": [
+        "en",
+        "fil",
+        "regional_philippine_languages"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Use as a research-design reference; verify sourcebook licenses separately.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "DANAS Sourcebooks for Local-Language Disaster Preparedness",
+      "url": "https://www.phivolcs.dost.gov.ph/danas-project-launches-sourcebooks-to-enhance-disaster-preparedness-through-local-languages-and-lived-experiences/"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Publication date was not captured during source verification.",
+      "hazards": [
+        "earthquake",
+        "tsunami",
+        "volcano"
+      ],
+      "id": "phivolcs-new-iec-materials",
+      "included_in_sample": false,
+      "languages": [
+        "en",
+        "fil"
+      ],
+      "published_date": null,
+      "resource_type": "catalog_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Verify individual IEC-material reuse terms before redistribution.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "New IEC Materials on Volcano, Earthquake and Tsunami Preparedness",
+      "url": "https://www.phivolcs.dost.gov.ph/new-iec-materials-on-volcano-earthquake-and-tsunami-preparedness-220230804694/"
+    },
+    {
+      "agency": "DOST-PHIVOLCS",
+      "checksum_status": "not_applicable_dynamic_page",
+      "date_note": "Living program page.",
+      "hazards": [
+        "earthquake",
+        "tsunami",
+        "lahar",
+        "flood",
+        "strong_wind"
+      ],
+      "id": "phivolcs-redas",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Training and accompanying data have program-specific agreements; use page as contextual metadata only.",
+      "rights_status": "program_terms_apply",
+      "sha256": null,
+      "title": "Rapid Earthquake Damage Assessment System",
+      "url": "https://redas.phivolcs.dost.gov.ph/"
+    },
+    {
+      "agency": "NDRRMC/OCD",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Plan edition is 2020-2030; month is recorded from the document's pre-publication context and must be rechecked at acquisition.",
+      "hazards": [
+        "all_hazards",
+        "preparedness",
+        "response",
+        "recovery"
+      ],
+      "id": "ndrrmc-ndrrmp-2020-2030",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": "2020-10-01",
+      "resource_type": "pdf",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Official government plan; cite NDRRMC/OCD and verify redistribution terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "National Disaster Risk Reduction and Management Plan 2020-2030",
+      "url": "https://ndrrmc.gov.ph/attachments/article/4147/NDRRMP-Pre-Publication-Copy-v2.pdf"
+    },
+    {
+      "agency": "NDRRMC/OCD",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Year reflects plan edition; exact publication date must be rechecked at acquisition.",
+      "hazards": [
+        "all_hazards",
+        "preparedness",
+        "response",
+        "recovery"
+      ],
+      "id": "ndrrmc-ndrrmp-2011-2028",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": "2011-01-01",
+      "resource_type": "pdf",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Official government plan; cite NDRRMC/OCD and verify redistribution terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "National Disaster Risk Reduction and Management Plan 2011-2028",
+      "url": "https://ndrrmc.gov.ph/attachments/article/41/NDRRM_Plan_2011-2028.pdf"
+    },
+    {
+      "agency": "Republic of the Philippines / NDRRMC",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Date the Act was approved.",
+      "hazards": [
+        "all_hazards",
+        "governance"
+      ],
+      "id": "ndrrmc-ra-10121",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": "2010-05-27",
+      "resource_type": "pdf",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Official legal text; preserve source and legal citation.",
+      "rights_status": "official_legal_text",
+      "sha256": null,
+      "title": "Republic Act No. 10121",
+      "url": "https://ndrrmc.gov.ph/attachments/article/45/Republic_Act_10121.pdf"
+    },
+    {
+      "agency": "NDRRMC/OCD",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Year reflects plan edition; exact publication date must be rechecked at acquisition.",
+      "hazards": [
+        "all_hazards",
+        "response",
+        "early_recovery"
+      ],
+      "id": "ndrrmc-ndrp-2024",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": "2024-01-01",
+      "resource_type": "pdf",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Official government plan; cite NDRRMC/OCD and verify redistribution terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "National Disaster Response Plan 2024",
+      "url": "https://ndrrmc.gov.ph/attachments/article/4125/National_Disaster_Response_Plan_NDRP_2024.pdf"
+    },
+    {
+      "agency": "NDRRMC/OCD",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Year reflects edition; exact publication date must be rechecked at acquisition.",
+      "hazards": [
+        "all_hazards",
+        "operations",
+        "response"
+      ],
+      "id": "ndrrmc-operations-center-sopg-2024",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": "2024-01-01",
+      "resource_type": "pdf",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Official government manual; cite NDRRMC/OCD and verify redistribution terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "NDRRM Operations Center Standard Operating Procedures and Guidelines 2024",
+      "url": "https://ndrrmc.gov.ph/attachments/article/4125/NDRRMOC_SOPG_2024_EDITION.pdf"
+    },
+    {
+      "agency": "NDRRMC/OCD",
+      "checksum_status": "not_applicable_catalog",
+      "date_note": "Living catalog.",
+      "hazards": [
+        "all_hazards",
+        "preparedness",
+        "response",
+        "recovery"
+      ],
+      "id": "ndrrmc-materials",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "catalog_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Check rights and currency for each linked resource before acquisition.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "NDRRMC Reference Materials Catalog",
+      "url": "https://ndrrmc.gov.ph/index.php/materials.html"
+    },
+    {
+      "agency": "DILG CALABARZON",
+      "checksum_status": "not_applicable_catalog",
+      "date_note": "Living regional resource library.",
+      "hazards": [
+        "earthquake",
+        "tsunami",
+        "typhoon",
+        "volcano",
+        "landslide"
+      ],
+      "id": "dilg-operation-listo-library",
+      "included_in_sample": false,
+      "languages": [
+        "en",
+        "fil"
+      ],
+      "published_date": null,
+      "resource_type": "catalog_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Verify rights and final/draft status for each embedded manual.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Operation L!STO Disaster Preparedness Manuals",
+      "url": "https://lgrc.calabarzon.dilg.gov.ph/ppa-1-drr-cca-activities/"
+    },
+    {
+      "agency": "DILG Cordillera Administrative Region",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Publication date was not captured during source verification.",
+      "hazards": [
+        "landslide",
+        "heavy_rain"
+      ],
+      "id": "dilg-landslide-manual",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain DILG attribution; verify manual redistribution terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Disaster Preparedness Manual for Landslide",
+      "url": "https://car.dilg.gov.ph/disaster-preparedness-manual-for-landslide/"
+    },
+    {
+      "agency": "DILG Western Visayas",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Date displayed on the article.",
+      "hazards": [
+        "earthquake",
+        "preparedness",
+        "recovery"
+      ],
+      "id": "dilg-earthquake-listo",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": "2026-06-18",
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "News context only; acquire the underlying manual from its official catalog and verify terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "DILG Calls on LGUs to Maximize L!STO Manual for Earthquake Preparedness and Recovery",
+      "url": "https://region6.dilg.gov.ph/dilg-calls-on-lgus-to-maximize-lsto-manual-for-earthquake-preparedness-and-recovery/"
+    },
+    {
+      "agency": "DENR-MGB Region VII",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Publication date was not captured during source verification.",
+      "hazards": [
+        "landslide",
+        "flood",
+        "heavy_rain"
+      ],
+      "id": "mgb7-landslide-flood-advisory",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain DENR-MGB attribution and link; verify reuse terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Stay Alert versus Landslides and Floods",
+      "url": "https://r7.mgb.gov.ph/stay-alert-vs-landslides-floods-mgb7/"
+    },
+    {
+      "agency": "DENR-MGB Region VII",
+      "checksum_status": "not_applicable_catalog",
+      "date_note": "Living map catalog.",
+      "hazards": [
+        "landslide",
+        "flood",
+        "coastal_hazard"
+      ],
+      "id": "mgb7-geohazard-maps",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "catalog_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Review map metadata, scale, and reuse conditions before use.",
+      "rights_status": "map_terms_apply",
+      "sha256": null,
+      "title": "Geohazard Maps",
+      "url": "https://r7.mgb.gov.ph/geohazard-maps/"
+    },
+    {
+      "agency": "NAMRIA",
+      "checksum_status": "not_applicable_dynamic_portal",
+      "date_note": "Living national geospatial portal.",
+      "hazards": [
+        "earthquake",
+        "flood",
+        "landslide",
+        "all_hazards"
+      ],
+      "id": "geoportal-philippines",
+      "included_in_sample": false,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "interactive_portal",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "The portal displays a download agreement restricting reproduction and sale; do not bundle portal data in this repository.",
+      "rights_status": "restricted_download_agreement",
+      "sha256": null,
+      "title": "Geoportal Philippines",
+      "url": "https://geoportal.gov.ph/"
+    },
+    {
+      "agency": "NAMRIA",
+      "checksum_status": "verified_download_sha256",
+      "date_note": "Document property date shown in the manual.",
+      "hazards": [
+        "all_hazards",
+        "hazard_mapping"
+      ],
+      "id": "geoportal-map-viewer-manual",
+      "included_in_sample": false,
+      "local_path": "data/raw/geoportal-map-viewer-manual.pdf",
+      "languages": [
+        "en"
+      ],
+      "published_date": "2023-12-07",
+      "resource_type": "pdf",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Use to understand the portal; portal data remain governed by the download agreement.",
+      "rights_status": "permission_check_required",
+      "sha256": "1a4143cfddb1eaf081526d781290fba360bf8350aadf0b61fb29a14a0bd8da68",
+      "title": "Geoportal Philippines Map Viewer System User Manual",
+      "url": "https://www.geoportal.gov.ph/resources/HowtouseGPMapviewer.pdf",
+      "verified_bytes": 6584683,
+      "verified_final_url": "https://www.geoportal.gov.ph/resources/HowtouseGPMapviewer.pdf",
+      "verified_retrieved_date": "2026-07-15"
+    },
+    {
+      "agency": "Department of Health - Zamboanga City Medical Center",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Publication date was not captured during source verification.",
+      "hazards": [
+        "all_hazards",
+        "household_preparedness"
+      ],
+      "id": "doh-72-hour-go-bag",
+      "included_in_sample": true,
+      "languages": [
+        "en"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain DOH/ZCMC attribution and link; verify reuse terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Be Prepared: Build Your 72-Hour Go Bag Now",
+      "url": "https://zcmc.doh.gov.ph/%F0%9D%90%81%F0%9D%90%9E-%F0%9D%90%8F%F0%9D%90%AB%F0%9D%90%9E%F0%9D%90%A9%F0%9D%90%9A%F0%9D%90%AB%F0%9D%90%9E%F0%9D%90%9D-%F0%9D%90%81%F0%9D%90%AE%F0%9D%90%A2%F0%9D%90%A5%F0%9D%90%9D-%F0%9D%90%98/"
+    },
+    {
+      "agency": "Department of Health - Cordillera Center for Health Development",
+      "checksum_status": "pending_acquisition",
+      "date_note": "Publication date was not captured during source verification.",
+      "hazards": [
+        "all_hazards",
+        "household_preparedness"
+      ],
+      "id": "doh-car-go-bag",
+      "included_in_sample": false,
+      "languages": [
+        "en",
+        "fil"
+      ],
+      "published_date": null,
+      "resource_type": "web_page",
+      "retrieved_date": "2026-07-15",
+      "rights_note": "Retain DOH attribution and link; verify reuse terms.",
+      "rights_status": "permission_check_required",
+      "sha256": null,
+      "title": "Always Have Your Go Bag Ready",
+      "url": "https://caro.doh.gov.ph/always-have-your-go-bag-ready-to-grab-in-case-of-emergencies-such-as-natural-disasters/"
+    }
+  ]
+}
