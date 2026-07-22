@@ -252,7 +252,7 @@ The study is not a randomized trial of human preparedness. Human participation i
 
 ### Research Setting and Hardware
 
-Development and full evaluation will occur locally on `D:\Projects\LIGTAS-AI`. The exact target laptop profile will be captured immediately before the locked run:
+Development and full evaluation will occur in the authoritative local project folder recorded in the freeze manifest. The exact target laptop profile and absolute checkout path will be captured immediately before the locked run:
 
 - CPU model, core/thread count, and instruction-set support;
 - installed and usable RAM;

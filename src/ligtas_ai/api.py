@@ -13,7 +13,13 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from .config import PROJECT_ROOT, Settings
-from .models import HealthResponse, QueryRequest, QueryResponse, SourcesResponse
+from .models import (
+    HealthResponse,
+    QueryRequest,
+    QueryResponse,
+    ResearchResultsResponse,
+    SourcesResponse,
+)
 from .service import LigtasService
 
 
@@ -245,7 +251,7 @@ def create_app(
     async def health(request: Request) -> HealthResponse:
         return get_service(request).health()
 
-    @app.get("/api/results")
+    @app.get("/api/results", response_model=ResearchResultsResponse)
     async def research_results() -> dict[str, Any]:
         return _research_results_summary(
             PROJECT_ROOT / "research" / "results" / "evaluation-test.json"

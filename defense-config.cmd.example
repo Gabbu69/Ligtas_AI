@@ -1,0 +1,10 @@
+@echo off
+rem Copy this file to defense-config.cmd after the final research artifacts are frozen.
+rem defense-config.cmd is git-ignored because it records the local defense machine setup.
+
+set "LIGTAS_DATA_DIR=%CD%\data"
+set "LIGTAS_INDEX_PATH=%CD%\data\index\ligtas-defense.db"
+set "LIGTAS_MODEL_DIR=%CD%\data\models\multilingual-e5-small"
+set "LIGTAS_ANSWERABILITY_MODEL=%CD%\research\models\answerability.json"
+set "LIGTAS_EXPECTED_CORPUS_VERSION=replace-with-frozen-corpus-version"
+set "LIGTAS_RETRIEVAL_MODE=hybrid"

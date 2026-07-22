@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .benchmark import SUPPORTED_MODES, export_predictions
 from .config import Settings
+from .preflight import defense_preflight
 from .service import LigtasService
 
 
@@ -20,6 +21,10 @@ def _parser() -> argparse.ArgumentParser:
     serve.add_argument("--port", type=int, default=8000)
 
     subcommands.add_parser("index", help="Build the local index and print health metadata")
+    subcommands.add_parser(
+        "defense-check",
+        help="Refuse defense startup until final evidence, models, results, and documents are ready",
+    )
 
     benchmark = subcommands.add_parser("benchmark", help="Export research prediction JSONL")
     benchmark.add_argument("benchmark", type=Path)
@@ -54,8 +59,21 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    if command == "defense-check":
+        errors = defense_preflight(Settings.from_env())
+        if errors:
+            print("Defense preflight blocked:")
+            for error in errors:
+                print(f"- {error}")
+            return 2
+        print("Defense preflight passed. Final evidence and evaluation artifacts are consistent.")
+        return 0
 
-    service = LigtasService(Settings.from_env())
+    try:
+        service = LigtasService(Settings.from_env())
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(f"ERROR: {exc}")
+        return 2
     try:
         if command == "index":
             print(json.dumps(service.health().model_dump(), indent=2))

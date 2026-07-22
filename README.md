@@ -59,6 +59,17 @@ Run the complete local verification suite with:
 verify.cmd
 ```
 
+For a final defense build, copy `defense-config.cmd.example` to the git-ignored
+`defense-config.cmd`, enter the frozen corpus version, and run:
+
+```bat
+defense.cmd
+```
+
+The defense launcher enables strict research mode and refuses to start while
+fixture evidence, fallback embeddings, preliminary calibration, incomplete
+locked results, or identity/institution placeholders remain active.
+
 ## API contract
 
 ### `POST /api/query`
@@ -70,12 +81,13 @@ verify.cmd
 }
 ```
 
-The response status is strictly one of `answered`, `abstained`, or `safety_redirect`. An `answered` response always carries at least one citation with an evidence ID and an explicit `evidence_type`, so a demo paraphrase cannot be mistaken for a source extract.
+The response status is strictly one of `answered`, `abstained`, or `safety_redirect`. An `answered` response always carries at least one citation with an evidence ID and an explicit `evidence_type`, so a demo paraphrase cannot be mistaken for a source extract. Every response also includes `system_context` with the corpus version/date, evidence status, dense backend, and gate calibration state used for that answer.
 
 ### Other endpoints
 
 - `GET /api/sources` - non-sensitive corpus metadata
 - `GET /api/health` - retrieval backend, gate, evidence status, index, corpus, and offline-readiness state
+- `GET /api/results` - typed pending, partial, or ready locked-evaluation summary
 - `/#research` - study design and evaluation-status dashboard
 
 ## Repository map

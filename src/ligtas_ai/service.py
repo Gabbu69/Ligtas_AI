@@ -17,10 +17,11 @@ from .models import (
     RetrievalHit,
     SourceResponse,
     SourcesResponse,
+    SystemContextResponse,
 )
 from .retrieval import HybridRetriever
 from .safety import classify_safety, safety_message
-from .text import split_sentences, token_coverage
+from .text import explicit_hazard_tags, split_sentences, token_coverage
 
 
 ABSTENTIONS = {
@@ -133,6 +134,23 @@ class LigtasService:
             limit=self.settings.top_k,
         )
 
+    def system_context(self) -> SystemContextResponse:
+        source_extracts = all(
+            chunk.text_type == "source_extract" for chunk in self.corpus.chunks
+        )
+        return SystemContextResponse(
+            corpus_version=self.corpus.version,
+            corpus_date=self._corpus_date(),
+            evidence_status="source_extracts" if source_extracts else "research_fixture",
+            dense_backend=self.retriever.dense_backend,
+            gate_version=self.gate.model_version,
+            gate_status=(self.gate.disabled_reason or self.gate.calibration_status),
+            gate_calibrated=(
+                self.gate.compatible
+                and self.gate.calibration_status == "final_human_validated"
+            ),
+        )
+
     def query(
         self,
         request: QueryRequest,
@@ -162,6 +180,7 @@ class LigtasService:
                 evidence_support=0.0,
                 retrieval_mode="safety",
                 latency_ms=self._elapsed(started),
+                system_context=self.system_context(),
             )
             return QueryTrace(response, [], None)
 
@@ -179,6 +198,7 @@ class LigtasService:
                 evidence_support=answerability.probability,
                 retrieval_mode=retrieval_mode,
                 latency_ms=self._elapsed(started),
+                system_context=self.system_context(),
             )
             return QueryTrace(response, ranked_ids, answerability)
 
@@ -192,6 +212,7 @@ class LigtasService:
                 evidence_support=answerability.probability,
                 retrieval_mode=retrieval_mode,
                 latency_ms=self._elapsed(started),
+                system_context=self.system_context(),
             )
         else:
             response = QueryResponse(
@@ -202,6 +223,7 @@ class LigtasService:
                 evidence_support=answerability.probability,
                 retrieval_mode=retrieval_mode,
                 latency_ms=self._elapsed(started),
+                system_context=self.system_context(),
             )
         return QueryTrace(response, ranked_ids, answerability)
 
@@ -213,6 +235,15 @@ class LigtasService:
     def _evidence_answer(
         question: str, hits: list[RetrievalHit], language: str
     ) -> tuple[str, list[CitationResponse]]:
+        hazards = explicit_hazard_tags(question)
+        if hazards:
+            hits = [
+                hit
+                for hit in hits
+                if hazards.intersection(hit.chunk.hazard_tags or hit.source.hazard_tags)
+            ]
+            if not hits:
+                return "", []
         candidates: list[tuple[float, int, str, RetrievalHit]] = []
         for hit_index, hit in enumerate(hits[:3]):
             sentences = split_sentences(hit.chunk.text) or [hit.chunk.text.strip()]
@@ -223,13 +254,19 @@ class LigtasService:
 
         chosen: list[tuple[str, RetrievalHit]] = []
         seen: set[str] = set()
+        seen_chunks: set[str] = set()
         for relevance, _, sentence, hit in candidates:
             normalized = " ".join(sentence.split())
-            if len(normalized) < 12 or normalized.lower() in seen:
+            if (
+                len(normalized) < 12
+                or normalized.lower() in seen
+                or hit.chunk.id in seen_chunks
+            ):
                 continue
             if chosen and hit.chunk.id != chosen[0][1].chunk.id and relevance < 0.25:
                 continue
             seen.add(normalized.lower())
+            seen_chunks.add(hit.chunk.id)
             chosen.append((normalized, hit))
             if len(chosen) == 2:
                 break
@@ -285,10 +322,6 @@ class LigtasService:
         source_extracts = all(
             chunk.text_type == "source_extract" for chunk in self.corpus.chunks
         )
-        corpus_date = max(
-            (source.accessed_date for source in self.corpus.documents if source.accessed_date),
-            default="not-recorded",
-        )
         healthy = ready and self.gate.compatible
         return HealthResponse(
             status="ready" if healthy else "degraded",
@@ -305,9 +338,15 @@ class LigtasService:
             answer_threshold=self.gate.threshold,
             evidence_status="source_extracts" if source_extracts else "research_fixture",
             corpus_origin=self.corpus.origin,
-            corpus_date=corpus_date,
+            corpus_date=self._corpus_date(),
             strict_research=self.settings.strict_research,
             index_path=self.settings.index_path.name,
+        )
+
+    def _corpus_date(self) -> str:
+        return max(
+            (source.accessed_date for source in self.corpus.documents if source.accessed_date),
+            default="not-recorded",
         )
 
     def close(self) -> None:

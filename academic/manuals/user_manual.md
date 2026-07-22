@@ -25,7 +25,7 @@ For live conditions, use current PAGASA, PHIVOLCS, NDRRMC/local-government chann
 
 ## 3. Starting the local application
 
-1. Open `D:\Projects\LIGTAS-AI` in File Explorer.
+1. Open the folder containing this LIGTAS-AI checkout in File Explorer.
 2. Double-click `run.cmd`.
 3. Wait for the console to report the local address. The expected default is `http://127.0.0.1:8000`.
 4. If the browser does not open, enter that address manually.

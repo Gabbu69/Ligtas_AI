@@ -30,6 +30,7 @@ dist/
 *.sqlite3
 *.log
 .env
+defense-config.cmd
 
 # Office temporary files and internal render previews
 ~$*.docx

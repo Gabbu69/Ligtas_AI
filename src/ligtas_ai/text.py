@@ -48,6 +48,17 @@ CONCEPT_ALIASES = {
     "abiso": "advisory",
 }
 
+HAZARD_TAG_GROUPS = {
+    "typhoon": {"typhoon"},
+    "flood": {"flood"},
+    "earthquake": {"earthquake"},
+    "tsunami": {"tsunami"},
+    "volcano": {"volcano"},
+    "eruption": {"volcano", "eruption"},
+    "ashfall": {"volcano", "ashfall"},
+    "landslide": {"landslide"},
+}
+
 STOPWORDS = {
     "a", "an", "ang", "ano", "at", "ay", "ba", "dapat", "do", "does",
     "for", "i", "in", "is", "it", "ko", "kung", "mga", "my", "ng",
@@ -76,6 +87,15 @@ def token_coverage(query: str, passage: str, *, canonical: bool = True) -> float
         return 0.0
     passage_tokens = set(tokens(passage, canonical=canonical))
     return len(query_tokens & passage_tokens) / len(query_tokens)
+
+
+def explicit_hazard_tags(value: str) -> set[str]:
+    """Return normalized hazard tags explicitly named in a multilingual query."""
+
+    found: set[str] = set()
+    for token in tokens(value, canonical=True, remove_stopwords=False):
+        found.update(HAZARD_TAG_GROUPS.get(token, ()))
+    return found
 
 
 def split_sentences(value: str) -> list[str]:

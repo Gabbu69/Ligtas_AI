@@ -1,13 +1,13 @@
 # LIGTAS-AI Installation and Offline Demonstration Guide
 
-**Target:** Windows laptop, authoritative checkout at `D:\Projects\LIGTAS-AI`  
+**Target:** Windows laptop, authoritative checkout path recorded in the freeze manifest
 **Installation philosophy:** One local Python environment; no Docker, CUDA, Node.js frontend, paid API, account, or database server
 
 ## 1. Before installation
 
 Confirm:
 
-- the project exists at `D:\Projects\LIGTAS-AI`;
+- the project folder contains `setup.cmd`, `run.cmd`, and the expected repository files;
 - Windows has adequate free disk space for the application, Python environment, model, corpus, and indexes;
 - a supported 64-bit Python is installed and available as `python` or through the project launcher;
 - Git is installed only if cloning/updating is required;
@@ -148,7 +148,7 @@ Before updating, preserve the current Git tag, freeze manifest, and research res
 Uninstallation is not part of normal thesis work. If required:
 
 1. back up permitted research manifests/results and the final Git commit;
-2. verify the target is exactly `D:\Projects\LIGTAS-AI`;
+2. verify the target is the authoritative checkout recorded in the freeze manifest;
 3. remove generated virtual-environment/model/index folders using the project’s documented cleanup procedure; and
 4. preserve consent/identity records according to the institutional retention schedule, outside the repository.
 

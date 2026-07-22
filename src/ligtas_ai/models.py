@@ -80,6 +80,16 @@ class CitationResponse(BaseModel):
     evidence_type: str = "source_extract"
 
 
+class SystemContextResponse(BaseModel):
+    corpus_version: str
+    corpus_date: str
+    evidence_status: Literal["source_extracts", "research_fixture"]
+    dense_backend: str
+    gate_version: str
+    gate_status: str
+    gate_calibrated: bool
+
+
 class QueryResponse(BaseModel):
     status: ResultStatus
     answer: str
@@ -88,6 +98,7 @@ class QueryResponse(BaseModel):
     evidence_support: float = Field(ge=0.0, le=1.0)
     retrieval_mode: Literal["bm25", "dense", "hybrid", "safety"]
     latency_ms: float = Field(ge=0.0)
+    system_context: SystemContextResponse
 
 
 class SourceResponse(BaseModel):
@@ -127,3 +138,47 @@ class HealthResponse(BaseModel):
     corpus_date: str
     strict_research: bool
     index_path: str
+
+
+class MetricIntervalResponse(BaseModel):
+    point: int | float
+    low: int | float | None = None
+    high: int | float | None = None
+
+
+class LatencySummaryResponse(BaseModel):
+    count: int | float | None = None
+    p50: int | float | None = None
+    p95: int | float | None = None
+    median: int | float | None = None
+
+
+class PerformanceSummaryResponse(BaseModel):
+    warm_latency_ms: LatencySummaryResponse
+    cold_latency_ms: LatencySummaryResponse
+    first_query_latency_ms: LatencySummaryResponse
+    peak_ram_mb: int | float | None = None
+    index_size_bytes: int | float | None = None
+    disk_footprint_bytes: int | float | None = None
+
+
+class ResearchSystemResponse(BaseModel):
+    id: Literal["bm25", "dense", "hybrid", "hybrid_gate"]
+    label: str
+    status: str
+    coverage: int | float | None = None
+    metrics: dict[str, MetricIntervalResponse] = Field(default_factory=dict)
+    performance: PerformanceSummaryResponse | None = None
+    reason: str | None = None
+
+
+class ResearchResultsResponse(BaseModel):
+    status: Literal["pending", "partial", "ready"]
+    message: str
+    generated_at_utc: str | None = None
+    split: str | None = None
+    records: int | float | None = None
+    canonical_intents: int | float | None = None
+    strict_provenance: bool = False
+    final_release_checks: bool = False
+    systems: list[ResearchSystemResponse] = Field(default_factory=list)

@@ -52,6 +52,15 @@ def test_supported_query_returns_only_exact_cited_evidence(client: TestClient) -
     assert 1 <= len(result["citations"]) <= 2
     assert all(citation["excerpt"] in result["answer"] for citation in result["citations"])
     assert all(citation["agency"] and citation["page"] and citation["section"] for citation in result["citations"])
+    assert result["system_context"] == {
+        "corpus_version": "builtin-sample-v1",
+        "corpus_date": "2026-07-15",
+        "evidence_status": "research_fixture",
+        "dense_backend": "hashing-fallback",
+        "gate_version": "default-v1",
+        "gate_status": "built_in_conservative_default",
+        "gate_calibrated": False,
+    }
 
 
 def test_unsupported_query_abstains_without_citation(client: TestClient) -> None:
@@ -77,6 +86,18 @@ def test_home_renders_accessible_offline_interface(client: TestClient) -> None:
     assert "LIGTAS-AI" in response.text
     assert "skip-link" in response.text
     assert "No question text is stored" in response.text
+    assert response.text.index('id="ask"') < response.text.index('id="overview"')
+    assert 'id="research-results"' in response.text
+
+
+def test_research_results_are_typed_and_pending_without_artifact(client: TestClient) -> None:
+    response = client.get("/api/results")
+    assert response.status_code == 200
+    result = response.json()
+    assert result["status"] == "pending"
+    assert result["systems"] == []
+    assert result["strict_provenance"] is False
+    assert result["final_release_checks"] is False
 
 
 def test_visible_sample_questions_return_grounded_answers(client: TestClient) -> None:
