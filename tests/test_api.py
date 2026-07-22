@@ -88,6 +88,21 @@ def test_home_renders_accessible_offline_interface(client: TestClient) -> None:
     assert "No question text is stored" in response.text
     assert response.text.index('id="ask"') < response.text.index('id="overview"')
     assert 'id="research-results"' in response.text
+    assert 'id="plan"' in response.text
+    assert 'id="readiness-progress"' in response.text
+    assert response.text.count("data-readiness-item") == 16
+    assert "Checklist progress contains no names or contact details" in response.text
+    assert 'name="evacuation-center"' in response.text
+
+
+def test_planner_assets_include_local_progress_and_print_mode(client: TestClient) -> None:
+    script = client.get("/static/app.js").text
+    styles = client.get("/static/styles.css").text
+    assert 'const readinessStorageKey = "ligtas-readiness-v1"' in script
+    assert 'printPlanButton.addEventListener("click", () => window.print())' in script
+    assert "window.localStorage.setItem(readinessStorageKey" in script
+    assert "@media print" in styles
+    assert "main > section:not(.planner-section)" in styles
 
 
 def test_research_results_are_typed_and_pending_without_artifact(client: TestClient) -> None:

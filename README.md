@@ -16,6 +16,7 @@ LIGTAS-AI evaluates whether selective hybrid retrieval can improve multilingual 
 - page- and section-aware evidence with agency, source date, and URL metadata;
 - lexical BM25, compact dense retrieval, reciprocal-rank fusion, and abstention configurations;
 - citation, refusal, retrieval, typo-robustness, latency, memory, and footprint measurements;
+- a private browser-local household readiness checklist and printable emergency-plan sheet;
 - reviewer consent, validation, ethics, dataset-card, and reproducibility materials.
 
 Human validation is intentionally marked **pending** until two independent bilingual adult reviewers complete the approved protocol. The repository never presents unreviewed labels or preliminary experiments as final thesis findings.

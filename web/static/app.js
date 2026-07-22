@@ -17,10 +17,21 @@ const sourceList = document.querySelector("#source-list");
 const sourceSummary = document.querySelector("#source-summary");
 const agencyFilter = document.querySelector("#source-agency-filter");
 const hazardFilter = document.querySelector("#source-hazard-filter");
+const copyAnswerButton = document.querySelector("#copy-answer");
+const clearAnswerButton = document.querySelector("#clear-answer");
+const answerActionStatus = document.querySelector("#answer-action-status");
+const readinessItems = [...document.querySelectorAll("[data-readiness-item]")];
+const readinessProgress = document.querySelector("#readiness-progress");
+const readinessPercent = document.querySelector("#readiness-percent");
+const readinessCount = document.querySelector("#readiness-count");
+const readinessStatus = document.querySelector("#readiness-status");
+const resetReadinessButton = document.querySelector("#reset-readiness");
+const printPlanButton = document.querySelector("#print-plan");
 
 let sources = [];
 let lastCitationTrigger = null;
 let lastSourcesTrigger = null;
+const readinessStorageKey = "ligtas-readiness-v1";
 
 const statusLabels = {
   answered: "Grounded answer",
@@ -133,6 +144,32 @@ function renderResult(result) {
   answerRegion.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+async function copyRenderedAnswer() {
+  const sourceLines = [...citationButtons.querySelectorAll("button")]
+    .map((button) => button.textContent.trim());
+  const content = [
+    answerText.textContent.trim(),
+    sourceLines.length ? `Sources:\n${sourceLines.join("\n")}` : "",
+    answerContext.textContent.trim(),
+  ].filter(Boolean).join("\n\n");
+
+  try {
+    await navigator.clipboard.writeText(content);
+    answerActionStatus.textContent = "Guidance copied.";
+  } catch (error) {
+    answerActionStatus.textContent = "Copy was blocked by the browser.";
+  }
+}
+
+copyAnswerButton.addEventListener("click", copyRenderedAnswer);
+clearAnswerButton.addEventListener("click", () => {
+  answerRegion.hidden = true;
+  question.value = "";
+  question.dispatchEvent(new Event("input"));
+  answerActionStatus.textContent = "";
+  question.focus();
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const value = question.value.trim();
@@ -169,6 +206,47 @@ form.addEventListener("submit", async (event) => {
 question.addEventListener("input", () => {
   count.textContent = `${question.value.length} / 500`;
 });
+
+function checkedReadinessValues() {
+  return readinessItems.filter((item) => item.checked).map((item) => item.value);
+}
+
+function updateReadiness({ announce = false } = {}) {
+  const checked = checkedReadinessValues();
+  const total = readinessItems.length;
+  const percentage = total ? Math.round((checked.length / total) * 100) : 0;
+  readinessProgress.value = percentage;
+  readinessProgress.textContent = `${percentage}%`;
+  readinessPercent.textContent = `${percentage}%`;
+  readinessCount.textContent = `${checked.length} of ${total}`;
+  resetReadinessButton.disabled = checked.length === 0;
+  if (announce) readinessStatus.textContent = `Progress updated to ${percentage}%.`;
+
+  try {
+    window.localStorage.setItem(readinessStorageKey, JSON.stringify(checked));
+  } catch (error) {
+    readinessStatus.textContent = "Progress is available for this visit only.";
+  }
+}
+
+function restoreReadiness() {
+  try {
+    const stored = JSON.parse(window.localStorage.getItem(readinessStorageKey) || "[]");
+    const selected = new Set(Array.isArray(stored) ? stored : []);
+    readinessItems.forEach((item) => { item.checked = selected.has(item.value); });
+  } catch (error) {
+    readinessItems.forEach((item) => { item.checked = false; });
+  }
+  updateReadiness();
+}
+
+readinessItems.forEach((item) => item.addEventListener("change", () => updateReadiness({ announce: true })));
+resetReadinessButton.addEventListener("click", () => {
+  readinessItems.forEach((item) => { item.checked = false; });
+  updateReadiness();
+  readinessStatus.textContent = "Checklist progress cleared.";
+});
+printPlanButton.addEventListener("click", () => window.print());
 
 document.querySelectorAll(".hazard-card").forEach((card) => {
   card.addEventListener("click", () => {
@@ -319,4 +397,5 @@ nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () =>
   navToggle.textContent = "Menu";
 }));
 
+restoreReadiness();
 loadResearchResults();

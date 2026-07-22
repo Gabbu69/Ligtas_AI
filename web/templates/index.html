@@ -24,6 +24,7 @@
     <nav id="main-nav" aria-label="Main navigation">
       <a href="#ask">Ask LIGTAS</a>
       <a href="#hazards">Hazards</a>
+      <a href="#plan">My plan</a>
       <a href="#sources">Sources</a>
       <a href="#research">Research</a>
     </nav>
@@ -82,6 +83,11 @@
             <p id="answer-text"></p>
             <div id="citation-buttons" class="citation-buttons"></div>
             <p id="answer-context" class="answer-context"></p>
+            <div class="answer-actions">
+              <button id="copy-answer" type="button">Copy guidance</button>
+              <button id="clear-answer" type="button">Ask another question</button>
+              <span id="answer-action-status" aria-live="polite"></span>
+            </div>
           </div>
         </div>
 
@@ -139,6 +145,78 @@
         <button class="hazard-card landslide" data-question="What warning signs may indicate a landslide?" data-question-fil="Ano ang mga babala ng posibleng pagguho ng lupa?" data-question-taglish="Ano ang warning signs ng landslide?"><span aria-hidden="true">&#9698;</span><strong>Landslide</strong><small>Pagguho</small></button>
         <button class="hazard-card general" data-question="What should be included in a family emergency kit?" data-question-fil="Ano ang dapat laman ng family emergency kit?" data-question-taglish="Ano ang dapat ilagay sa family emergency kit?"><span aria-hidden="true">+</span><strong>General</strong><small>Pangkalahatan</small></button>
       </div>
+    </section>
+
+    <section class="planner-section" id="plan" aria-labelledby="planner-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Household readiness</p><h2 id="planner-title">Build a plan before you need it.</h2></div>
+        <p>A general starting point for family preparation. Confirm local contacts, evacuation centers, and supply needs with your barangay or LGU.</p>
+      </div>
+
+      <div class="planner-layout">
+        <aside class="planner-progress" aria-labelledby="progress-title">
+          <p class="eyebrow">Readiness snapshot</p>
+          <h3 id="progress-title"><strong id="readiness-percent">0%</strong> reviewed</h3>
+          <progress id="readiness-progress" max="100" value="0">0%</progress>
+          <p><b id="readiness-count">0 of 16</b> preparation items checked</p>
+          <div class="planner-actions">
+            <button id="print-plan" class="primary-button" type="button">Print household plan</button>
+            <button id="reset-readiness" type="button" disabled>Reset checks</button>
+          </div>
+          <p id="readiness-status" class="planner-status" aria-live="polite"></p>
+          <p class="planner-privacy"><strong>Stored on this device only.</strong> Checklist progress contains no names or contact details. Plan details below are not saved or submitted by LIGTAS-AI.</p>
+        </aside>
+
+        <div class="checklist-grid" role="group" aria-label="Household preparedness checklist">
+          <fieldset class="checklist-group kit-group">
+            <legend>Emergency supplies <small>Go-bag</small></legend>
+            <label><input type="checkbox" value="water-food" data-readiness-item> Safe water and ready-to-eat food</label>
+            <label><input type="checkbox" value="light-radio" data-readiness-item> Flashlight, batteries, radio, and power bank</label>
+            <label><input type="checkbox" value="medicine-aid" data-readiness-item> First-aid and personal medicines</label>
+            <label><input type="checkbox" value="documents-cash" data-readiness-item> Protected document copies, contacts, and cash</label>
+          </fieldset>
+
+          <fieldset class="checklist-group home-group">
+            <legend>Safer home <small>Reduce hazards</small></legend>
+            <label><input type="checkbox" value="secure-furniture" data-readiness-item> Tall and heavy furniture is secured</label>
+            <label><input type="checkbox" value="safer-objects" data-readiness-item> Heavy objects are kept away from beds and seats</label>
+            <label><input type="checkbox" value="utilities" data-readiness-item> Adults know utility shutoff steps when instructed</label>
+            <label><input type="checkbox" value="cover-spots" data-readiness-item> Sturdy Drop, Cover, and Hold On spots are known</label>
+          </fieldset>
+
+          <fieldset class="checklist-group contact-group">
+            <legend>Family communication <small>Stay connected</small></legend>
+            <label><input type="checkbox" value="meeting-place" data-readiness-item> A family meeting place is agreed</label>
+            <label><input type="checkbox" value="contact-copies" data-readiness-item> Emergency contacts are accessible offline</label>
+            <label><input type="checkbox" value="local-warnings" data-readiness-item> Local warnings and evacuation arrangements are known</label>
+            <label><input type="checkbox" value="practice-plan" data-readiness-item> The household has practiced the plan</label>
+          </fieldset>
+
+          <fieldset class="checklist-group needs-group">
+            <legend>Household needs <small>Plan for everyone</small></legend>
+            <label><input type="checkbox" value="children-older" data-readiness-item> Children and older adults have support</label>
+            <label><input type="checkbox" value="access-needs" data-readiness-item> Disability and access needs are planned for</label>
+            <label><input type="checkbox" value="pet-supplies" data-readiness-item> Pet needs and supplies are included</label>
+            <label><input type="checkbox" value="hygiene-clothing" data-readiness-item> Hygiene items, masks, and clothing are packed</label>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="household-plan-sheet" role="group" aria-labelledby="plan-sheet-title">
+        <div class="plan-sheet-heading">
+          <div><p class="eyebrow">Printable family sheet</p><h3 id="plan-sheet-title">Our emergency plan</h3></div>
+          <p>Fill these fields only when you are ready to print. LIGTAS-AI does not save or submit their contents.</p>
+        </div>
+        <div class="plan-fields">
+          <label>Household name<input type="text" name="household-name" autocomplete="off"></label>
+          <label>Nearby meeting place<input type="text" name="nearby-meeting-place" autocomplete="off"></label>
+          <label>Emergency contact<input type="text" name="emergency-contact" autocomplete="off"></label>
+          <label>Barangay / LGU contact<input type="text" name="lgu-contact" autocomplete="off"></label>
+          <label>Evacuation center to verify<input type="text" name="evacuation-center" autocomplete="off"></label>
+          <label>Medicines or access needs<input type="text" name="access-needs" autocomplete="off"></label>
+        </div>
+      </div>
+      <p class="planner-source-note">Checklist themes are mapped to the DOH, NDRRMC, and PHIVOLCS records in the active demonstration corpus. Those records are paraphrased research fixtures, not final source extracts. This plan does not replace current instructions from emergency services or local authorities.</p>
     </section>
 
     <section class="sources-section" id="sources" aria-labelledby="sources-title">
