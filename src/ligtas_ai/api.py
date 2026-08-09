@@ -12,8 +12,10 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from . import __version__
 from .config import PROJECT_ROOT, Settings
 from .models import (
+    CommandCenterResponse,
     HealthResponse,
     QueryRequest,
     QueryResponse,
@@ -40,6 +42,15 @@ RESULT_METRICS = (
     "typo_recall_drop",
 )
 EXPECTED_RESULT_SYSTEMS = ("bm25", "dense", "hybrid", "hybrid_gate")
+
+
+def _format_bytes(value: int) -> str:
+    amount = float(max(0, value))
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if amount < 1024 or unit == "TB":
+            return f"{amount:.0f} {unit}" if unit == "B" else f"{amount:.1f} {unit}"
+        amount /= 1024
+    return "0 B"
 
 
 def _number(value: Any) -> int | float | None:
@@ -195,7 +206,7 @@ def create_app(
 
     app = FastAPI(
         title="LIGTAS-AI",
-        version="0.1.0",
+        version=__version__,
         description="Offline citation-grounded disaster-preparedness retrieval",
         lifespan=lifespan,
         docs_url="/api/docs",
@@ -232,12 +243,29 @@ def create_app(
         return templates.TemplateResponse(
             request=request,
             name="index.html",
-            context={"health": active.health(), "sources": active.sources()},
+            context={
+                "health": active.health(),
+                "sources": active.sources(),
+                "version": __version__,
+            },
         )
 
     @app.get("/research", include_in_schema=False)
     async def research_dashboard() -> RedirectResponse:
         return RedirectResponse(url="/#research", status_code=307)
+
+    @app.get("/command-center", response_class=HTMLResponse, include_in_schema=False)
+    async def command_center_page(request: Request) -> HTMLResponse:
+        diagnostics = get_service(request).command_center()
+        return templates.TemplateResponse(
+            request=request,
+            name="command_center.html",
+            context={
+                "diagnostics": diagnostics,
+                "format_bytes": _format_bytes,
+                "version": __version__,
+            },
+        )
 
     @app.post("/api/query", response_model=QueryResponse)
     async def query(payload: QueryRequest, request: Request) -> QueryResponse:
@@ -250,6 +278,10 @@ def create_app(
     @app.get("/api/health", response_model=HealthResponse)
     async def health(request: Request) -> HealthResponse:
         return get_service(request).health()
+
+    @app.get("/api/command-center", response_model=CommandCenterResponse)
+    async def command_center(request: Request) -> CommandCenterResponse:
+        return get_service(request).command_center()
 
     @app.get("/api/results", response_model=ResearchResultsResponse)
     async def research_results() -> dict[str, Any]:

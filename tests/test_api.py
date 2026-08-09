@@ -33,6 +33,7 @@ def test_health_and_sources_are_offline_and_nonempty(client: TestClient) -> None
     assert health["corpus_version"] == "builtin-sample-v1"
     assert health["source_count"] >= 7
     assert health["dense_backend"] == "hashing-fallback"
+    assert health["runtime_profile"] == "local"
     assert "no-store" in response.headers["cache-control"]
 
     sources = client.get("/api/sources").json()
@@ -93,6 +94,7 @@ def test_home_renders_accessible_offline_interface(client: TestClient) -> None:
     assert response.text.count("data-readiness-item") == 16
     assert "Checklist progress contains no names or contact details" in response.text
     assert 'name="evacuation-center"' in response.text
+    assert 'src="http://testserver/static/shell.js"' in response.text
 
 
 def test_planner_assets_include_local_progress_and_print_mode(client: TestClient) -> None:
@@ -103,6 +105,35 @@ def test_planner_assets_include_local_progress_and_print_mode(client: TestClient
     assert "window.localStorage.setItem(readinessStorageKey" in script
     assert "@media print" in styles
     assert "main > section:not(.planner-section)" in styles
+
+
+def test_command_center_is_read_only_and_exposes_bounded_diagnostics(
+    client: TestClient,
+) -> None:
+    page = client.get("/command-center")
+    assert page.status_code == 200
+    assert "Command Center" in page.text
+    assert "Read-only diagnostics" in page.text
+    assert "Research fixture, not final official evidence" in page.text
+    assert "Refresh diagnostics" in page.text
+    assert 'aria-current="page"' in page.text
+    assert 'src="http://testserver/static/shell.js"' in page.text
+
+    response = client.get("/api/command-center")
+    assert response.status_code == 200
+    assert "no-store" in response.headers["cache-control"]
+    diagnostics = response.json()
+    assert diagnostics["readiness"] == "ready"
+    assert diagnostics["operating_mode"] == "demo"
+    assert diagnostics["index"]["status"] == "ready"
+    assert diagnostics["index"]["compatible"] is True
+    assert diagnostics["index"]["fts5_available"] is True
+    assert diagnostics["runtime"]["runtime_profile"] == "local"
+    assert diagnostics["corpus"]["hazard_coverage"] == sorted(
+        diagnostics["corpus"]["hazard_coverage"]
+    )
+    assert ":\\" not in diagnostics["corpus"]["origin"]
+    assert not diagnostics["corpus"]["origin"].startswith("/")
 
 
 def test_research_results_are_typed_and_pending_without_artifact(client: TestClient) -> None:

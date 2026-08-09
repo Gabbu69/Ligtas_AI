@@ -60,6 +60,12 @@ Run the complete local verification suite with:
 verify.cmd
 ```
 
+The verification command records a small, non-sensitive status summary for the
+read-only Command Center at `http://127.0.0.1:8000/command-center`. This page
+shows the active corpus, index compatibility, retrieval backend, answerability
+gate, runtime, disk availability, and latest verification result. It does not
+poll, expose absolute paths, or provide administrative actions.
+
 For a final defense build, copy `defense-config.cmd.example` to the git-ignored
 `defense-config.cmd`, enter the frozen corpus version, and run:
 
@@ -88,8 +94,28 @@ The response status is strictly one of `answered`, `abstained`, or `safety_redir
 
 - `GET /api/sources` - non-sensitive corpus metadata
 - `GET /api/health` - retrieval backend, gate, evidence status, index, corpus, and offline-readiness state
+- `GET /api/command-center` - bounded read-only runtime, corpus, index, gate, and verification diagnostics
 - `GET /api/results` - typed pending, partial, or ready locked-evaluation summary
+- `/command-center` - accessible on-demand system snapshot
 - `/#research` - study design and evaluation-status dashboard
+
+## Hosted demonstration
+
+The repository also supports a Vercel-hosted demonstration through the root
+`app.py` entrypoint. Vercel uses temporary function storage for the generated
+SQLite index, so the index can be rebuilt on a cold start and is not treated as
+persistent research state. The hosted page is labeled **Hosted demo** and uses
+the bundled research fixture; it is not the offline deployment or the final
+official source corpus.
+
+```powershell
+npx vercel@58.9.0
+npx vercel@58.9.0 --prod
+```
+
+The deployed engine does not call a cloud language model or third-party API to
+answer questions. Internet access is still required to reach the hosted site;
+use `setup.cmd` and `run.cmd` for the actual offline Windows installation.
 
 ## Repository map
 

@@ -100,6 +100,10 @@ Check the health page before demonstrating:
 - model status accurate;
 - offline readiness true only when all active components are local.
 
+Open `/command-center` and confirm that the index is compatible and the most
+recent verification is recorded as passed. This is a read-only preflight view;
+it does not replace the full `verify.cmd` output.
+
 Stop with `Ctrl+C` in the console.
 
 ## 7. Prove offline operation

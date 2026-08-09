@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Offline, citation-grounded disaster preparedness guidance for Filipino communities.">
-  <title>LIGTAS-AI | Offline preparedness guidance</title>
-  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  <meta name="description" content="Citation-grounded disaster preparedness guidance for Filipino communities.">
+  <title>LIGTAS-AI | Preparedness guidance</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}?v={{ version }}">
+  <script src="{{ url_for('static', path='/shell.js') }}" defer></script>
   <script src="{{ url_for('static', path='/app.js') }}" defer></script>
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="top-alert" role="note">
     <span aria-hidden="true">&#9679;</span>
@@ -25,6 +26,7 @@
       <a href="#ask">Ask LIGTAS</a>
       <a href="#hazards">Hazards</a>
       <a href="#plan">My plan</a>
+      <a href="/command-center">System</a>
       <a href="#sources">Sources</a>
       <a href="#research">Research</a>
     </nav>
@@ -39,7 +41,10 @@
           <p>Search local disaster-preparedness evidence in English, Filipino, or Taglish. LIGTAS-AI answers only when its offline corpus provides enough support.</p>
         </div>
         <aside class="mode-strip" aria-label="Active research mode">
-          {% if health.evidence_status == 'research_fixture' %}
+          {% if health.runtime_profile == 'hosted_demo' %}
+          <span class="mode-badge hosted">Hosted demo</span>
+          <div><strong>Research fixture active</strong><small>Self-contained retrieval for demonstration. The Windows install remains the offline default.</small></div>
+          {% elif health.evidence_status == 'research_fixture' %}
           <span class="mode-badge warning">Demo mode</span>
           <div><strong>Research fixture active</strong><small>Paraphrased evidence and a {{ health.gate_status | replace('_', ' ') }} gate</small></div>
           {% else %}
@@ -62,7 +67,7 @@
           <form id="query-form" autocomplete="off">
             <label for="question">Your preparedness question</label>
             <textarea id="question" name="question" rows="3" maxlength="500" required placeholder="What should I do during an earthquake?"></textarea>
-            <p class="form-help">Response framing follows your language choice. Evidence excerpts remain in their original source language. No question text is stored or sent to a cloud service.</p>
+            <p class="form-help">Response framing follows your language choice. Evidence excerpts remain in their original source language. No question text is stored.{% if health.runtime_profile == 'hosted_demo' %} Hosted questions are processed only by this app and are not sent to an external AI service.{% else %} Questions remain on this computer.{% endif %}</p>
             <div class="form-footer">
               <div class="language-picker">
                 <label for="language">Language</label>
@@ -109,7 +114,7 @@
         <h2 id="overview-title">Clear disaster guidance,<br><em>even when the internet is not.</em></h2>
         <p>LIGTAS-AI searches an agency-attributed local corpus, exposes the evidence type, and refuses unsupported questions. It does not use a cloud model, store questions, or require an account.</p>
         <div class="trust-row" aria-label="System trust features">
-          <span><b aria-hidden="true">01</b> Works offline</span>
+          <span><b aria-hidden="true">01</b> {% if health.runtime_profile == 'hosted_demo' %}Self-contained engine{% else %}Works offline{% endif %}</span>
           <span><b aria-hidden="true">02</b> Traceable citations</span>
           <span><b aria-hidden="true">03</b> Honest refusal</span>
         </div>
@@ -259,7 +264,7 @@
 
   <footer>
     <a class="brand footer-brand" href="#ask"><span class="brand-mark"><span>L</span></span><span><strong>LIGTAS-AI</strong><small>Thesis research prototype</small></span></a>
-    <p>Static guidance. No accounts. No question logging. No cloud dependency.</p>
+    <p>Static guidance. No accounts. No question logging. No cloud AI or external APIs.</p>
     <p>Corpus <b id="footer-corpus">{{ health.corpus_version }}</b> &middot; {{ health.source_count }} sources</p>
   </footer>
 

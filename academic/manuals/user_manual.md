@@ -47,6 +47,13 @@ The home screen should show:
 
 Do not continue a defense demonstration if the corpus date, source count, or health status is missing unexpectedly. Use the troubleshooting steps and disclose the issue.
 
+The **System** navigation item opens the read-only Command Center. Use it to
+confirm the application version, operating mode, corpus and passage counts,
+index compatibility, retrieval backend, answerability gate, free disk space,
+and latest `verify.cmd` result. The page takes one snapshot when opened or when
+**Refresh diagnostics** is selected; it does not monitor the computer in the
+background.
+
 ## 5. Asking a good question
 
 Ask one static preparedness question at a time.
@@ -137,6 +144,7 @@ The corpus and index remain on disk for the next offline run.
 | `run.cmd` closes immediately | Open Command Prompt in the project folder, run `run.cmd`, and read the visible error; do not repeatedly reinstall |
 | Browser says it cannot connect | Confirm the console is still open and use the printed address |
 | Health page reports missing index | Stop the app and run `verify.cmd`; rebuild only with the documented command |
+| Command Center says verification not recorded | Run `verify.cmd`; the message does not by itself mean the search index is broken |
 | Dense model unavailable | The release may enter declared lexical-only mode; report this and do not label it hybrid |
 | Query is slow | Wait once; close unrelated applications; record the problem rather than opening multiple requests |
 | Citation page/section is missing | Treat the answer as invalid and report the query/source ID |

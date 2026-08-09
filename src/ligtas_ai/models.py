@@ -138,6 +138,72 @@ class HealthResponse(BaseModel):
     corpus_date: str
     strict_research: bool
     index_path: str
+    runtime_profile: Literal["local", "hosted_demo"]
+
+
+class CorpusDiagnosticsResponse(BaseModel):
+    version: str
+    origin: str
+    date: str
+    source_count: int
+    passage_count: int
+    hazard_coverage: list[str] = Field(default_factory=list)
+    evidence_status: Literal["source_extracts", "research_fixture"]
+
+
+class IndexDiagnosticsResponse(BaseModel):
+    status: Literal["ready", "missing", "incompatible", "unreadable"]
+    compatible: bool
+    indexed_passages: int
+    size_bytes: int
+    modified_at_utc: str | None = None
+    fts5_available: bool
+
+
+class RetrievalDiagnosticsResponse(BaseModel):
+    mode: str
+    top_k: int
+    dense_backend: str
+    dense_status: Literal["active", "deterministic_fallback"]
+    model_sha256: str
+
+
+class GateDiagnosticsResponse(BaseModel):
+    version: str
+    status: str
+    compatible: bool
+    threshold: float
+    strict_research: bool
+
+
+class RuntimeDiagnosticsResponse(BaseModel):
+    application_version: str
+    runtime_profile: Literal["local", "hosted_demo"]
+    python_version: str
+    sqlite_version: str
+    available_disk_bytes: int
+
+
+class VerificationDiagnosticsResponse(BaseModel):
+    status: Literal["passed", "failed", "running", "not_recorded", "invalid"]
+    verified_at_utc: str | None = None
+    stage: str | None = None
+    tests_passed: int | None = None
+    checks: dict[str, str] = Field(default_factory=dict)
+    message: str
+
+
+class CommandCenterResponse(BaseModel):
+    generated_at_utc: str
+    readiness: Literal["ready", "degraded"]
+    operating_mode: Literal["demo", "standard_offline", "strict_research"]
+    backup_count: int
+    corpus: CorpusDiagnosticsResponse
+    index: IndexDiagnosticsResponse
+    retrieval: RetrievalDiagnosticsResponse
+    gate: GateDiagnosticsResponse
+    runtime: RuntimeDiagnosticsResponse
+    verification: VerificationDiagnosticsResponse
 
 
 class MetricIntervalResponse(BaseModel):

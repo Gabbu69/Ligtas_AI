@@ -23,14 +23,17 @@ research/results/*.part
 qa/
 build/
 dist/
+tmp/
 
 # Local runtime state
 *.db
 *.sqlite
 *.sqlite3
 *.log
+backups/
 .env
 defense-config.cmd
+.vercel/
 
 # Office temporary files and internal render previews
 ~$*.docx
@@ -45,3 +48,4 @@ Thumbs.db
 .vscode/
 
 *.egg-info/
+.env*

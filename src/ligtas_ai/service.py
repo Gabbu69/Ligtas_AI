@@ -8,9 +8,11 @@ from dataclasses import dataclass
 from .answerability import AnswerabilityGate, AnswerabilityResult
 from .config import Settings
 from .corpus import CorpusBundle, load_corpus
+from .diagnostics import collect_command_center
 from .language import detect_language
 from .models import (
     CitationResponse,
+    CommandCenterResponse,
     HealthResponse,
     QueryRequest,
     QueryResponse,
@@ -341,7 +343,24 @@ class LigtasService:
             corpus_date=self._corpus_date(),
             strict_research=self.settings.strict_research,
             index_path=self.settings.index_path.name,
+            runtime_profile=(
+                "hosted_demo" if self.settings.runtime_profile == "hosted_demo" else "local"
+            ),
         )
+
+    def command_center(self) -> CommandCenterResponse:
+        hazards = (
+            tag
+            for chunk in self.corpus.chunks
+            for tag in (chunk.hazard_tags or self._source_hazards(chunk.document_id))
+        )
+        return collect_command_center(self.settings, self.health(), hazards)
+
+    def _source_hazards(self, document_id: str) -> tuple[str, ...]:
+        for source in self.corpus.documents:
+            if source.id == document_id:
+                return source.hazard_tags
+        return ()
 
     def _corpus_date(self) -> str:
         return max(

@@ -41,10 +41,17 @@ class Settings:
     max_query_chars: int = 500
     strict_research: bool = False
     expected_corpus_version: str | None = None
+    runtime_profile: str = "local"
 
     @classmethod
     def from_env(cls) -> "Settings":
         data_dir = _env_path("LIGTAS_DATA_DIR", PROJECT_ROOT / "data")
+        hosted_demo = _env_bool("VERCEL")
+        default_index_path = (
+            Path(os.getenv("TMPDIR", "/tmp")) / "ligtas-ai" / "ligtas.db"
+            if hosted_demo
+            else data_dir / "index" / "ligtas.db"
+        )
         model_value = os.getenv("LIGTAS_MODEL_DIR")
         default_model_dir = data_dir / "models" / "multilingual-e5-small"
         gate_value = os.getenv("LIGTAS_ANSWERABILITY_MODEL")
@@ -54,7 +61,7 @@ class Settings:
             mode = "hybrid"
         return cls(
             data_dir=data_dir,
-            index_path=_env_path("LIGTAS_INDEX_PATH", data_dir / "index" / "ligtas.db"),
+            index_path=_env_path("LIGTAS_INDEX_PATH", default_index_path),
             web_dir=_env_path("LIGTAS_WEB_DIR", PROJECT_ROOT / "web"),
             model_dir=(
                 Path(model_value).expanduser().resolve()
@@ -78,4 +85,5 @@ class Settings:
             expected_corpus_version=(
                 os.getenv("LIGTAS_EXPECTED_CORPUS_VERSION", "").strip() or None
             ),
+            runtime_profile="hosted_demo" if hosted_demo else "local",
         )

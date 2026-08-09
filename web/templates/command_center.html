@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read-only LIGTAS-AI runtime, corpus, retrieval, and verification diagnostics.">
+  <title>Command Center | LIGTAS-AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}?v={{ version }}">
+  <script src="{{ url_for('static', path='/shell.js') }}" defer></script>
+</head>
+<body class="command-center-page">
+  <a class="skip-link" href="#main-content">Skip to diagnostics</a>
+  <div class="top-alert" role="note">
+    <span aria-hidden="true">&#9679;</span>
+    Read-only system information. No monitoring, question logging, or administrative write actions run on this page.
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/#ask" aria-label="LIGTAS-AI assistant">
+      <span class="brand-mark" aria-hidden="true"><span>L</span></span>
+      <span><strong>LIGTAS-AI</strong><small>Localized Information Grounding and Trustworthy Abstention System</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="/#ask">Assistant</a>
+      <a href="/#hazards">Hazards</a>
+      <a href="/#plan">My plan</a>
+      <a href="/command-center" aria-current="page">System</a>
+      <a href="/#sources">Sources</a>
+      <a href="/#research">Research</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="command-page">
+    <section class="command-header" aria-labelledby="command-title">
+      <div class="command-title-block">
+        <p class="eyebrow">Read-only diagnostics</p>
+        <h1 id="command-title">Command Center</h1>
+        <p>A single on-demand snapshot of what LIGTAS-AI is running, which evidence it can use, and whether its local search stack is ready.</p>
+      </div>
+      <form action="/command-center" method="get" class="refresh-form">
+        <button class="secondary-button" type="submit">Refresh diagnostics</button>
+      </form>
+    </section>
+
+    <section class="mode-callout" data-mode="{{ diagnostics.operating_mode }}" aria-label="Operating mode">
+      <span class="mode-badge {% if diagnostics.operating_mode == 'demo' %}warning{% else %}ready{% endif %}">
+        {% if diagnostics.operating_mode == 'demo' %}Demo mode{% elif diagnostics.operating_mode == 'strict_research' %}Strict research{% else %}Standard offline{% endif %}
+      </span>
+      <div>
+        {% if diagnostics.operating_mode == 'demo' %}
+        <strong>Research fixture, not final official evidence</strong>
+        <p>The active passages are researcher-authored paraphrases. Use this mode for testing and demonstration only.</p>
+        {% elif diagnostics.operating_mode == 'strict_research' %}
+        <strong>Strict research checks are active</strong>
+        <p>Fallback evidence and incompatible research artifacts are refused at startup.</p>
+        {% else %}
+        <strong>Standard source-extract corpus active</strong>
+        <p>The system is operating locally without the final strict-research startup policy.</p>
+        {% endif %}
+      </div>
+      <small>Snapshot {{ diagnostics.generated_at_utc }}</small>
+    </section>
+
+    <section class="command-summary" aria-label="System summary">
+      <div><span>System</span><strong class="status-value {{ diagnostics.readiness }}">{{ diagnostics.readiness | replace('_', ' ') }}</strong></div>
+      <div><span>Search index</span><strong class="status-value {{ diagnostics.index.status }}">{{ diagnostics.index.status | replace('_', ' ') }}</strong></div>
+      <div><span>Gate</span><strong class="status-value {% if diagnostics.gate.compatible %}ready{% else %}degraded{% endif %}">{% if diagnostics.gate.compatible %}compatible{% else %}incompatible{% endif %}</strong></div>
+      <div><span>Verification</span><strong class="status-value {{ diagnostics.verification.status }}">{{ diagnostics.verification.status | replace('_', ' ') }}</strong></div>
+    </section>
+
+    <section class="diagnostics-section" aria-labelledby="diagnostics-title">
+      <div class="diagnostics-heading">
+        <div><p class="eyebrow">Current runtime</p><h2 id="diagnostics-title">Operational details</h2></div>
+        <p>Values are collected only when this page or its API endpoint is requested. Absolute filesystem paths are not displayed.</p>
+      </div>
+
+      <div class="diagnostic-grid">
+        <section class="diagnostic-group" aria-labelledby="runtime-title">
+          <div class="diagnostic-group-heading"><span aria-hidden="true">01</span><div><p>Environment</p><h3 id="runtime-title">Runtime</h3></div></div>
+          <dl>
+            <div><dt>Application version</dt><dd>{{ diagnostics.runtime.application_version }}</dd></div>
+            <div><dt>Runtime profile</dt><dd>{{ diagnostics.runtime.runtime_profile | replace('_', ' ') }}</dd></div>
+            <div><dt>Python</dt><dd>{{ diagnostics.runtime.python_version }}</dd></div>
+            <div><dt>SQLite</dt><dd>{{ diagnostics.runtime.sqlite_version }}</dd></div>
+            <div><dt>FTS5</dt><dd>{% if diagnostics.index.fts5_available %}available{% else %}unavailable{% endif %}</dd></div>
+            <div><dt>Available disk</dt><dd>{{ format_bytes(diagnostics.runtime.available_disk_bytes) }}</dd></div>
+          </dl>
+        </section>
+
+        <section class="diagnostic-group" aria-labelledby="corpus-title">
+          <div class="diagnostic-group-heading"><span aria-hidden="true">02</span><div><p>Evidence</p><h3 id="corpus-title">Corpus</h3></div></div>
+          <dl>
+            <div><dt>Version</dt><dd>{{ diagnostics.corpus.version }}</dd></div>
+            <div><dt>Origin</dt><dd>{{ diagnostics.corpus.origin }}</dd></div>
+            <div><dt>Corpus date</dt><dd>{{ diagnostics.corpus.date }}</dd></div>
+            <div><dt>Sources</dt><dd>{{ diagnostics.corpus.source_count }}</dd></div>
+            <div><dt>Evidence passages</dt><dd>{{ diagnostics.corpus.passage_count }}</dd></div>
+            <div><dt>Evidence type</dt><dd>{{ diagnostics.corpus.evidence_status | replace('_', ' ') }}</dd></div>
+          </dl>
+          <div class="hazard-coverage" aria-label="Hazard coverage">
+            <span>Hazard coverage</span>
+            <div>{% for hazard in diagnostics.corpus.hazard_coverage %}<b>{{ hazard | replace('_', ' ') }}</b>{% endfor %}</div>
+          </div>
+        </section>
+
+        <section class="diagnostic-group" aria-labelledby="index-title">
+          <div class="diagnostic-group-heading"><span aria-hidden="true">03</span><div><p>Search</p><h3 id="index-title">Index and retrieval</h3></div></div>
+          <dl>
+            <div><dt>Index status</dt><dd>{{ diagnostics.index.status }}</dd></div>
+            <div><dt>Index compatibility</dt><dd>{% if diagnostics.index.compatible %}compatible{% else %}not compatible{% endif %}</dd></div>
+            <div><dt>Indexed passages</dt><dd>{{ diagnostics.index.indexed_passages }}</dd></div>
+            <div><dt>Index size</dt><dd>{{ format_bytes(diagnostics.index.size_bytes) }}</dd></div>
+            <div><dt>Index modified</dt><dd>{{ diagnostics.index.modified_at_utc or 'not recorded' }}</dd></div>
+            <div><dt>Retrieval mode</dt><dd>{{ diagnostics.retrieval.mode }}</dd></div>
+            <div><dt>Displayed top-k</dt><dd>{{ diagnostics.retrieval.top_k }}</dd></div>
+          </dl>
+        </section>
+
+        <section class="diagnostic-group" aria-labelledby="dense-title">
+          <div class="diagnostic-group-heading"><span aria-hidden="true">04</span><div><p>Selective retrieval</p><h3 id="dense-title">Dense model and gate</h3></div></div>
+          <dl>
+            <div><dt>Dense backend</dt><dd>{{ diagnostics.retrieval.dense_backend }}</dd></div>
+            <div><dt>Dense status</dt><dd>{{ diagnostics.retrieval.dense_status | replace('_', ' ') }}</dd></div>
+            <div><dt>Model checksum</dt><dd class="checksum">{{ diagnostics.retrieval.model_sha256 or 'not applicable to fallback' }}</dd></div>
+            <div><dt>Gate version</dt><dd>{{ diagnostics.gate.version }}</dd></div>
+            <div><dt>Gate status</dt><dd>{{ diagnostics.gate.status | replace('_', ' ') }}</dd></div>
+            <div><dt>Answer threshold</dt><dd>{{ diagnostics.gate.threshold }}</dd></div>
+            <div><dt>Strict research</dt><dd>{% if diagnostics.gate.strict_research %}enabled{% else %}disabled{% endif %}</dd></div>
+          </dl>
+        </section>
+
+        <section class="diagnostic-group verification-group" aria-labelledby="verification-title">
+          <div class="diagnostic-group-heading"><span aria-hidden="true">05</span><div><p>Release confidence</p><h3 id="verification-title">Verification and recovery</h3></div></div>
+          <dl>
+            <div><dt>Last result</dt><dd>{{ diagnostics.verification.status | replace('_', ' ') }}</dd></div>
+            <div><dt>Completed</dt><dd>{{ diagnostics.verification.verified_at_utc or 'not recorded' }}</dd></div>
+            <div><dt>Tests passed</dt><dd>{{ diagnostics.verification.tests_passed if diagnostics.verification.tests_passed is not none else 'not recorded' }}</dd></div>
+            <div><dt>Last stage</dt><dd>{{ diagnostics.verification.stage or 'not recorded' }}</dd></div>
+            <div><dt>Available backups</dt><dd>{{ diagnostics.backup_count }}</dd></div>
+          </dl>
+          <p class="verification-message">{{ diagnostics.verification.message }}</p>
+          {% if diagnostics.verification.checks %}
+          <ul class="verification-checks" aria-label="Recorded verification checks">
+            {% for name, result in diagnostics.verification.checks.items() %}<li><span>{{ name | replace('_', ' ') }}</span><b>{{ result }}</b></li>{% endfor %}
+          </ul>
+          {% endif %}
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="/#ask"><span class="brand-mark"><span>L</span></span><span><strong>LIGTAS-AI</strong><small>Return to preparedness assistant</small></span></a>
+    <p>Read-only diagnostics. No polling. No administrative writes.</p>
+    <p>Corpus <b>{{ diagnostics.corpus.version }}</b> &middot; {{ diagnostics.corpus.source_count }} sources</p>
+  </footer>
+</body>
+</html>
